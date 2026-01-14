@@ -1,0 +1,1837 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rangkuman Pendidikan Pancasila SMA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);
+    }
+    
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    
+    .topic-card {
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+      border-left: 4px solid;
+    }
+    
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out, padding 0.3s ease;
+    }
+    
+    .accordion-content.open {
+      max-height: 2000px;
+      padding-top: 1rem;
+    }
+    
+    .nav-pill {
+      transition: all 0.3s ease;
+    }
+    
+    .nav-pill.active {
+      background: #c9a227;
+      color: #0d1b2a;
+      font-weight: 600;
+    }
+    
+    .progress-bar {
+      transition: width 0.5s ease;
+    }
+    
+    .floating-nav {
+      backdrop-filter: blur(10px);
+      background: rgba(13, 27, 42, 0.95);
+    }
+    
+    .key-point {
+      background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+      border-left: 3px solid #c9a227;
+    }
+    
+    .example-box {
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      border-left: 3px solid #0284c7;
+    }
+    
+    .quiz-option {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    
+    .quiz-option:hover {
+      transform: scale(1.02);
+      background: #f0f9ff;
+    }
+    
+    .quiz-option.selected {
+      background: #dbeafe;
+      border-color: #3b82f6;
+    }
+    
+    .quiz-option.correct {
+      background: #dcfce7;
+      border-color: #22c55e;
+    }
+    
+    .quiz-option.incorrect {
+      background: #fee2e2;
+      border-color: #ef4444;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .pulse-gold {
+      animation: pulseGold 2s infinite;
+    }
+    
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(201, 162, 39, 0); }
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #1e3a5f;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #c9a227;
+      border-radius: 4px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full gradient-bg text-gray-100">
+  <div id="app" class="h-full overflow-auto"><!-- Floating Navigation -->
+   <nav class="floating-nav fixed top-0 left-0 right-0 z-50 px-4 py-3 border-b border-gray-700">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg flex items-center justify-center"><span class="text-xl">🦅</span>
+      </div><span class="font-bold text-lg hidden sm:block" id="nav-title">Pancasila SMA</span>
+     </div>
+     <div class="flex items-center gap-2">
+      <div class="hidden md:flex items-center gap-1 bg-gray-800 rounded-full p-1"><button onclick="setActiveSection('materi')" class="nav-pill active px-4 py-2 rounded-full text-sm" id="nav-materi">📚 Materi</button> <button onclick="setActiveSection('kuis')" class="nav-pill px-4 py-2 rounded-full text-sm" id="nav-kuis">✍️ Kuis</button> <button onclick="setActiveSection('glosarium')" class="nav-pill px-4 py-2 rounded-full text-sm" id="nav-glosarium">📖 Glosarium</button>
+      </div><!-- Mobile menu button --> <button onclick="toggleMobileMenu()" class="md:hidden p-2 bg-gray-800 rounded-lg">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div>
+    </div><!-- Mobile Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden mt-3 bg-gray-800 rounded-lg p-2"><button onclick="setActiveSection('materi'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700">📚 Materi</button> <button onclick="setActiveSection('kuis'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700">✍️ Kuis</button> <button onclick="setActiveSection('glosarium'); toggleMobileMenu()" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700">📖 Glosarium</button>
+    </div><!-- Progress Bar -->
+    <div class="absolute bottom-0 left-0 right-0 h-1 bg-gray-800">
+     <div id="progress-bar" class="progress-bar h-full bg-gradient-to-r from-yellow-400 to-yellow-600" style="width: 0%"></div>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="pt-20 pb-12 px-4"><!-- MATERI SECTION -->
+    <section id="section-materi" class="max-w-4xl mx-auto"><!-- Hero Header -->
+     <header class="text-center py-12 fade-in">
+      <div class="inline-flex items-center gap-2 bg-yellow-500/20 text-yellow-300 px-4 py-2 rounded-full text-sm mb-6"><span>🎓</span> Materi Kelas X
+      </div>
+      <h1 id="main-title" class="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-500 bg-clip-text text-transparent">Rangkuman Pendidikan Pancasila</h1>
+      <p id="subtitle" class="text-xl text-gray-300 max-w-2xl mx-auto">Materi Kelas X</p><!-- Quick Stats -->
+      <div class="flex flex-wrap justify-center gap-6 mt-8">
+       <div class="bg-gray-800/50 px-6 py-3 rounded-xl"><span class="text-2xl font-bold text-yellow-400">8</span> <span class="text-gray-400 ml-2">Bab Utama</span>
+       </div>
+       <div class="bg-gray-800/50 px-6 py-3 rounded-xl"><span class="text-2xl font-bold text-yellow-400">50+</span> <span class="text-gray-400 ml-2">Poin Penting</span>
+       </div>
+       <div class="bg-gray-800/50 px-6 py-3 rounded-xl"><span class="text-2xl font-bold text-yellow-400">20</span> <span class="text-gray-400 ml-2">Soal Latihan</span>
+       </div>
+      </div>
+     </header><!-- Topic Navigation Pills -->
+     <div class="flex flex-wrap justify-center gap-2 mb-8"><button onclick="scrollToTopic('topic-1')" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 rounded-full text-sm transition-all">🏛️ Dasar Negara</button> <button onclick="scrollToTopic('topic-2')" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 rounded-full text-sm transition-all">⚖️ Kedudukan Pancasila</button> <button onclick="scrollToTopic('topic-3')" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 rounded-full text-sm transition-all">💡 Solusi Perilaku</button> <button onclick="scrollToTopic('topic-4')" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 rounded-full text-sm transition-all">🌍 Komunitas Global</button> <button onclick="scrollToTopic('topic-5')" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 rounded-full text-sm transition-all">📜 Hukum</button> <button onclick="scrollToTopic('topic-6')" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 rounded-full text-sm transition-all">🤝 Bhinneka Tunggal Ika</button> <button onclick="scrollToTopic('topic-7')" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 rounded-full text-sm transition-all">🛡️ Pertahanan Negara</button> <button onclick="scrollToTopic('topic-8')" class="px-4 py-2 bg-gray-800 hover:bg-yellow-500 hover:text-gray-900 rounded-full text-sm transition-all">🗳️ Hak &amp; Kewajiban</button>
+     </div><!-- TOPIC 1: Gagasan Pendiri Negara -->
+     <article id="topic-1" class="topic-card rounded-2xl p-6 mb-6 card-hover text-gray-800" style="border-color: #c9a227;"><button onclick="toggleAccordion('acc-1')" class="w-full flex items-center justify-between">
+       <div class="flex items-center gap-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-xl flex items-center justify-center text-2xl shadow-lg">
+         🏛️
+        </div>
+        <div class="text-left"><span class="text-xs font-semibold text-yellow-600 uppercase tracking-wide">Bab 1</span>
+         <h2 class="text-xl font-bold text-gray-800">Gagasan Pendiri Negara tentang Dasar Negara</h2>
+        </div>
+       </div>
+       <svg id="icon-acc-1" class="w-6 h-6 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+       </svg></button>
+      <div id="acc-1" class="accordion-content">
+       <div class="space-y-4">
+        <div class="key-point p-4 rounded-xl">
+         <h4 class="font-bold text-gray-800 mb-2">🔑 Poin Utama</h4>
+         <p class="text-gray-700">Sidang BPUPKI (29 Mei - 1 Juni 1945) menjadi momentum lahirnya gagasan dasar negara Indonesia.</p>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-6 mb-3">�� Tokoh &amp; Gagasan:</h3>
+        <div class="grid gap-4">
+         <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-blue-500">
+          <h4 class="font-bold text-blue-700">Mohammad Yamin (29 Mei 1945)</h4>
+          <ol class="list-decimal ml-5 mt-2 text-gray-700 space-y-1">
+           <li>Peri Kebangsaan</li>
+           <li>Peri Kemanusiaan</li>
+           <li>Peri Ketuhanan</li>
+           <li>Peri Kerakyatan</li>
+           <li>Kesejahteraan Rakyat</li>
+          </ol>
+         </div>
+         <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-green-500">
+          <h4 class="font-bold text-green-700">Soepomo (31 Mei 1945)</h4>
+          <p class="text-gray-700 mt-2">Mengusulkan konsep <strong>Negara Integralistik</strong> - negara yang bersatu dengan rakyatnya, mengatasi semua golongan.</p>
+         </div>
+         <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-red-500">
+          <h4 class="font-bold text-red-700">Ir. Soekarno (1 Juni 1945)</h4>
+          <p class="text-gray-700 mt-2 mb-2">Menyampaikan <strong>Pancasila</strong> sebagai dasar negara:</p>
+          <ol class="list-decimal ml-5 text-gray-700 space-y-1">
+           <li>Kebangsaan Indonesia (Nasionalisme)</li>
+           <li>Internasionalisme (Perikemanusiaan)</li>
+           <li>Mufakat (Demokrasi)</li>
+           <li>Kesejahteraan Sosial</li>
+           <li>Ketuhanan Yang Maha Esa</li>
+          </ol>
+         </div>
+        </div>
+        <div class="example-box p-4 rounded-xl mt-4">
+         <h4 class="font-bold text-blue-800 mb-2">��� Tahukah Kamu?</h4>
+         <p class="text-gray-700">Tanggal 1 Juni diperingati sebagai <strong>Hari Lahir Pancasila</strong> karena pada hari itulah Soekarno pertama kali menyampaikan gagasan Pancasila secara utuh.</p>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-6 mb-3">📅 Sidang-Sidang BPUPKI</h3>
+        <div class="space-y-4">
+         <div class="bg-blue-50 p-5 rounded-xl border-l-4 border-blue-500">
+          <div class="flex items-start gap-3 mb-3">
+           <div class="w-10 h-10 bg-blue-500 text-white rounded-lg flex items-center justify-center font-bold flex-shrink-0">
+            1
+           </div>
+           <div>
+            <h4 class="font-bold text-blue-800">Sidang Pertama BPUPKI</h4>
+            <p class="text-sm text-blue-600">29 Mei - 1 Juni 1945</p>
+           </div>
+          </div>
+          <div class="ml-13">
+           <p class="text-gray-700 font-semibold mb-2">Pembahasan Utama:</p>
+           <ul class="text-gray-700 space-y-2 text-sm">
+            <li>✓ <strong>Dasar negara Indonesia merdeka</strong> - membahas filosofi dan ideologi yang akan menjadi fondasi negara</li>
+            <li>✓ <strong>Bentuk negara</strong> - republik atau kerajaan</li>
+            <li>✓ <strong>Wilayah negara Indonesia</strong> - cakupan teritorial</li>
+            <li>✓ <strong>Sistem pemerintahan</strong> - presidensial atau parlementer</li>
+           </ul>
+           <div class="mt-3 p-3 bg-white rounded-lg">
+            <p class="text-xs text-gray-600 italic">Tokoh yang berpidato: Mohammad Yamin (29 Mei), Soepomo (31 Mei), Ir. Soekarno (1 Juni)</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-green-50 p-5 rounded-xl border-l-4 border-green-500">
+          <div class="flex items-start gap-3 mb-3">
+           <div class="w-10 h-10 bg-green-500 text-white rounded-lg flex items-center justify-center font-bold flex-shrink-0">
+            2
+           </div>
+           <div>
+            <h4 class="font-bold text-green-800">Sidang Kedua BPUPKI</h4>
+            <p class="text-sm text-green-600">10 - 17 Juli 1945</p>
+           </div>
+          </div>
+          <div class="ml-13">
+           <p class="text-gray-700 font-semibold mb-2">Pembahasan Utama:</p>
+           <ul class="text-gray-700 space-y-2 text-sm">
+            <li>✓ <strong>Rancangan Undang-Undang Dasar</strong> - struktur dan isi konstitusi</li>
+            <li>✓ <strong>Bentuk negara kesatuan</strong> - disepakati NKRI (bukan federasi)</li>
+            <li>✓ <strong>Wilayah dan pembagian daerah</strong> - provinsi dan kabupaten</li>
+            <li>✓ <strong>Ekonomi dan keuangan negara</strong></li>
+            <li>✓ <strong>Pembelaan negara</strong></li>
+            <li>✓ <strong>Pendidikan dan pengajaran</strong></li>
+           </ul>
+           <div class="mt-3 p-3 bg-white rounded-lg">
+            <p class="text-xs text-gray-600 italic">Hasil: Terbentuknya rancangan UUD yang kemudian disahkan pada 18 Agustus 1945</p>
+           </div>
+          </div>
+         </div>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-6 mb-3">👥 Peran Panitia Kecil (Panitia Sembilan)</h3>
+        <div class="bg-purple-50 p-5 rounded-xl border-l-4 border-purple-500">
+         <div class="mb-4">
+          <h4 class="font-bold text-purple-800 mb-2">Dibentuk: 22 Juni 1945</h4>
+          <p class="text-gray-700 text-sm mb-3">Panitia yang bertugas merumuskan Piagam Jakarta (Jakarta Charter) sebagai rancangan Pembukaan UUD 1945.</p>
+         </div>
+         <div class="bg-white p-4 rounded-lg mb-4">
+          <h5 class="font-semibold text-purple-700 mb-2">Anggota Panitia Sembilan:</h5>
+          <div class="grid md:grid-cols-2 gap-2 text-sm text-gray-700">
+           <div>
+            1. Ir. Soekarno (Ketua)
+           </div>
+           <div>
+            2. Drs. Mohammad Hatta
+           </div>
+           <div>
+            3. Mr. A.A. Maramis
+           </div>
+           <div>
+            4. Abikusno Tjokrosujoso
+           </div>
+           <div>
+            5. Abdul Kahar Muzakir
+           </div>
+           <div>
+            6. H. Agus Salim
+           </div>
+           <div>
+            7. Mr. Ahmad Subardjo
+           </div>
+           <div>
+            8. K.H. Wachid Hasjim
+           </div>
+           <div>
+            9. Mr. Muhammad Yamin
+           </div>
+          </div>
+         </div>
+         <div class="space-y-3">
+          <div class="flex items-start gap-3"><span class="text-xl flex-shrink-0">🎯</span>
+           <div>
+            <p class="font-semibold text-purple-800">Tugas Utama:</p>
+            <p class="text-gray-700 text-sm">Merumuskan kompromi antara golongan Islam dan golongan nasionalis mengenai dasar negara</p>
+           </div>
+          </div>
+          <div class="flex items-start gap-3"><span class="text-xl flex-shrink-0">📜</span>
+           <div>
+            <p class="font-semibold text-purple-800">Hasil Kerja:</p>
+            <p class="text-gray-700 text-sm"><strong>Piagam Jakarta (22 Juni 1945)</strong> - berisi rumusan dasar negara dan rancangan pembukaan UUD</p>
+           </div>
+          </div>
+          <div class="flex items-start gap-3"><span class="text-xl flex-shrink-0">⚖️</span>
+           <div>
+            <p class="font-semibold text-purple-800">Kompromi Penting:</p>
+            <p class="text-gray-700 text-sm">Sila pertama awalnya berbunyi "Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya", kemudian diubah menjadi "Ketuhanan Yang Maha Esa" pada 18 Agustus 1945</p>
+           </div>
+          </div>
+         </div>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-6 mb-3">🏛��� Panitia Persiapan Kemerdekaan Indonesia (PPKI)</h3>
+        <div class="bg-red-50 p-5 rounded-xl border-l-4 border-red-500">
+         <div class="mb-4">
+          <h4 class="font-bold text-red-800 mb-1">Dibentuk: 7 Agustus 1945</h4>
+          <p class="text-sm text-red-600 mb-3">Ketua: Ir. Soekarno | Wakil Ketua: Drs. Mohammad Hatta</p>
+          <p class="text-gray-700 text-sm">PPKI bertugas mempersiapkan kemerdekaan Indonesia dan menetapkan hal-hal penting pasca proklamasi.</p>
+         </div>
+         <h5 class="font-bold text-red-800 mb-3">Sidang-Sidang PPKI:</h5>
+         <div class="space-y-3">
+          <div class="bg-white p-4 rounded-lg">
+           <div class="flex items-start gap-3 mb-2">
+            <div class="w-8 h-8 bg-red-500 text-white rounded-lg flex items-center justify-center font-bold text-sm flex-shrink-0">
+             1
+            </div>
+            <div>
+             <h5 class="font-semibold text-red-700">Sidang Pertama - 18 Agustus 1945</h5>
+            </div>
+           </div>
+           <ul class="ml-11 text-gray-700 space-y-1 text-sm">
+            <li>✓ Mengesahkan UUD 1945</li>
+            <li>✓ Memilih Presiden (Ir. Soekarno) dan Wakil Presiden (Drs. Mohammad Hatta)</li>
+            <li>✓ Membentuk Komite Nasional Indonesia Pusat (KNIP) sebagai pembantu presiden</li>
+           </ul>
+          </div>
+          <div class="bg-white p-4 rounded-lg">
+           <div class="flex items-start gap-3 mb-2">
+            <div class="w-8 h-8 bg-red-500 text-white rounded-lg flex items-center justify-center font-bold text-sm flex-shrink-0">
+             2
+            </div>
+            <div>
+             <h5 class="font-semibold text-red-700">Sidang Kedua - 19 Agustus 1945</h5>
+            </div>
+           </div>
+           <ul class="ml-11 text-gray-700 space-y-1 text-sm">
+            <li>✓ Membagi wilayah Indonesia menjadi 8 provinsi</li>
+            <li>✓ Menetapkan 12 departemen (kementerian)</li>
+            <li>✓ Membentuk Komite Nasional Daerah</li>
+           </ul>
+          </div>
+          <div class="bg-white p-4 rounded-lg">
+           <div class="flex items-start gap-3 mb-2">
+            <div class="w-8 h-8 bg-red-500 text-white rounded-lg flex items-center justify-center font-bold text-sm flex-shrink-0">
+             3
+            </div>
+            <div>
+             <h5 class="font-semibold text-red-700">Sidang Ketiga - 22 Agustus 1945</h5>
+            </div>
+           </div>
+           <ul class="ml-11 text-gray-700 space-y-1 text-sm">
+            <li>✓ Membentuk Partai Nasional Indonesia (PNI)</li>
+            <li>✓ Membentuk Badan Keamanan Rakyat (BKR) - cikal bakal TNI</li>
+            <li>✓ Menetapkan kebijakan sosial dan ekonomi</li>
+           </ul>
+          </div>
+         </div>
+         <div class="mt-4 p-4 bg-yellow-100 rounded-lg border border-yellow-300">
+          <p class="text-sm text-gray-800"><strong>⚡ Fakta Penting:</strong> PPKI beranggotakan 21 orang, merupakan kelanjutan dari BPUPKI yang dibubarkan pada 7 Agustus 1945. PPKI berperan sangat penting dalam meletakkan fondasi negara Indonesia merdeka.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </article><!-- TOPIC 2: Kedudukan Pancasila -->
+     <article id="topic-2" class="topic-card rounded-2xl p-6 mb-6 card-hover text-gray-800" style="border-color: #3b82f6;"><button onclick="toggleAccordion('acc-2')" class="w-full flex items-center justify-between">
+       <div class="flex items-center gap-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-blue-400 to-blue-600 rounded-xl flex items-center justify-center text-2xl shadow-lg">
+         ⚖️
+        </div>
+        <div class="text-left"><span class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Bab 2</span>
+         <h2 class="text-xl font-bold text-gray-800">Kedudukan Pancasila sebagai Dasar Negara, Pandangan Hidup &amp; Ideologi</h2>
+        </div>
+       </div>
+       <svg id="icon-acc-2" class="w-6 h-6 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+       </svg></button>
+      <div id="acc-2" class="accordion-content">
+       <div class="space-y-4">
+        <div class="grid md:grid-cols-3 gap-4">
+         <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-5 rounded-xl border border-yellow-200">
+          <div class="text-3xl mb-3">
+           🏛️
+          </div>
+          <h4 class="font-bold text-yellow-800 mb-2">Dasar Negara</h4>
+          <ul class="text-sm text-gray-700 space-y-2">
+           <li>• Landasan penyelenggaraan negara</li>
+           <li>• Sumber hukum tertinggi</li>
+           <li>• Pedoman kebijakan pemerintah</li>
+          </ul>
+         </div>
+         <div class="bg-gradient-to-br from-green-50 to-green-100 p-5 rounded-xl border border-green-200">
+          <div class="text-3xl mb-3">
+           🧭
+          </div>
+          <h4 class="font-bold text-green-800 mb-2">Pandangan Hidup</h4>
+          <ul class="text-sm text-gray-700 space-y-2">
+           <li>• Pedoman tingkah laku bangsa</li>
+           <li>• Nilai-nilai luhur kehidupan</li>
+           <li>�� Cita-cita dan tujuan hidup</li>
+          </ul>
+         </div>
+         <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-5 rounded-xl border border-blue-200">
+          <div class="text-3xl mb-3">
+           💫
+          </div>
+          <h4 class="font-bold text-blue-800 mb-2">Ideologi Negara</h4>
+          <ul class="text-sm text-gray-700 space-y-2">
+           <li>• Sistem nilai yang diyakini</li>
+           <li>• Pemersatu bangsa</li>
+           <li>• Bersifat terbuka (dinamis)</li>
+          </ul>
+         </div>
+        </div>
+        <div class="key-point p-4 rounded-xl">
+         <h4 class="font-bold text-gray-800 mb-2">🔑 Mengapa Pancasila Bersifat Terbuka?</h4>
+         <ul class="text-gray-700 space-y-1">
+          <li>�� Nilai-nilai dasarnya tetap (tidak berubah)</li>
+          <li>✓ Penerapannya dapat disesuaikan dengan perkembangan zaman</li>
+          <li>✓ Mampu berinteraksi dengan perkembangan global</li>
+          <li>✓ Tidak menutup diri dari nilai-nilai positif budaya lain</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+     </article><!-- TOPIC 3: Solusi Perilaku Bertentangan -->
+     <article id="topic-3" class="topic-card rounded-2xl p-6 mb-6 card-hover text-gray-800" style="border-color: #22c55e;"><button onclick="toggleAccordion('acc-3')" class="w-full flex items-center justify-between">
+       <div class="flex items-center gap-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center text-2xl shadow-lg">
+         💡
+        </div>
+        <div class="text-left"><span class="text-xs font-semibold text-green-600 uppercase tracking-wide">Bab 3</span>
+         <h2 class="text-xl font-bold text-gray-800">Gagasan Solutif Mengatasi Perilaku Bertentangan dengan Pancasila</h2>
+        </div>
+       </div>
+       <svg id="icon-acc-3" class="w-6 h-6 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+       </svg></button>
+      <div id="acc-3" class="accordion-content">
+       <div class="space-y-4">
+        <h3 class="font-bold text-lg text-gray-800">⚠️ Contoh Perilaku Bertentangan:</h3>
+        <div class="grid md:grid-cols-2 gap-3">
+         <div class="bg-red-50 p-3 rounded-lg border-l-4 border-red-400"><span class="font-semibold text-red-700">Sila 1:</span> <span class="text-gray-700"> Intoleransi beragama, melarang ibadah</span>
+         </div>
+         <div class="bg-red-50 p-3 rounded-lg border-l-4 border-red-400"><span class="font-semibold text-red-700">Sila 2:</span> <span class="text-gray-700"> Bullying, diskriminasi, perdagangan manusia</span>
+         </div>
+         <div class="bg-red-50 p-3 rounded-lg border-l-4 border-red-400"><span class="font-semibold text-red-700">Sila 3:</span> <span class="text-gray-700"> Separatisme, konflik SARA</span>
+         </div>
+         <div class="bg-red-50 p-3 rounded-lg border-l-4 border-red-400"><span class="font-semibold text-red-700">Sila 4:</span> <span class="text-gray-700"> Main hakim sendiri, tidak mau bermusyawarah</span>
+         </div>
+         <div class="bg-red-50 p-3 rounded-lg border-l-4 border-red-400 md:col-span-2"><span class="font-semibold text-red-700">Sila 5:</span> <span class="text-gray-700"> Korupsi, monopoli ekonomi, tidak peduli sesama</span>
+         </div>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-6">✅ Solusi yang Dapat Dilakukan:</h3>
+        <div class="space-y-3">
+         <div class="bg-green-50 p-4 rounded-xl">
+          <h4 class="font-bold text-green-700 mb-2">🏠 Di Lingkungan Keluarga</h4>
+          <ul class="text-gray-700 space-y-1 text-sm">
+           <li>• Menanamkan nilai-nilai Pancasila sejak dini</li>
+           <li>• Memberi teladan perilaku yang baik</li>
+           <li>• Membiasakan musyawarah dalam keluarga</li>
+          </ul>
+         </div>
+         <div class="bg-green-50 p-4 rounded-xl">
+          <h4 class="font-bold text-green-700 mb-2">🏫 Di Lingkungan Sekolah</h4>
+          <ul class="text-gray-700 space-y-1 text-sm">
+           <li>• Menghormati teman yang berbeda agama/suku</li>
+           <li>• Aktif dalam kegiatan sosial sekolah</li>
+           <li>• Tidak melakukan bullying</li>
+          </ul>
+         </div>
+         <div class="bg-green-50 p-4 rounded-xl">
+          <h4 class="font-bold text-green-700 mb-2">🏘️ Di Lingkungan Masyarakat</h4>
+          <ul class="text-gray-700 space-y-1 text-sm">
+           <li>• Ikut serta dalam gotong royong</li>
+           <li>• Menghargai pendapat orang lain</li>
+           <li>• Membantu sesama yang membutuhkan</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </article><!-- TOPIC 4: Komunitas Global -->
+     <article id="topic-4" class="topic-card rounded-2xl p-6 mb-6 card-hover text-gray-800" style="border-color: #8b5cf6;"><button onclick="toggleAccordion('acc-4')" class="w-full flex items-center justify-between">
+       <div class="flex items-center gap-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-purple-400 to-purple-600 rounded-xl flex items-center justify-center text-2xl shadow-lg">
+         🌍
+        </div>
+        <div class="text-left"><span class="text-xs font-semibold text-purple-600 uppercase tracking-wide">Bab 4</span>
+         <h2 class="text-xl font-bold text-gray-800">Refleksi: Menjadi Anggota Komunitas Global</h2>
+        </div>
+       </div>
+       <svg id="icon-acc-4" class="w-6 h-6 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+       </svg></button>
+      <div id="acc-4" class="accordion-content">
+       <div class="space-y-4">
+        <div class="key-point p-4 rounded-xl">
+         <h4 class="font-bold text-gray-800 mb-2">🔑 Apa itu Warga Global?</h4>
+         <p class="text-gray-700">Seseorang yang memahami bahwa dunia saling terhubung, memiliki kepedulian terhadap isu-isu global, dan bertindak untuk menciptakan dunia yang lebih baik.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+         <div class="bg-purple-50 p-4 rounded-xl">
+          <h4 class="font-bold text-purple-700 mb-3">🔗 Koneksi Global</h4>
+          <ul class="text-gray-700 space-y-2 text-sm">
+           <li>• Teknologi &amp; internet</li>
+           <li>• Perdagangan internasional</li>
+           <li>• Pertukaran budaya</li>
+           <li>• Isu lingkungan bersama</li>
+          </ul>
+         </div>
+         <div class="bg-purple-50 p-4 rounded-xl">
+          <h4 class="font-bold text-purple-700 mb-3">🤝 Solidaritas Global</h4>
+          <ul class="text-gray-700 space-y-2 text-sm">
+           <li>• Bantuan kemanusiaan</li>
+           <li>• Kerjasama penanganan pandemi</li>
+           <li>• Perlindungan pengungsi</li>
+           <li>• Aksi perubahan iklim</li>
+          </ul>
+         </div>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-4">🌐 Isu Global &amp; Perspektif Lokal:</h3>
+        <div class="space-y-3">
+         <div class="bg-gray-50 p-4 rounded-xl">
+          <h4 class="font-semibold text-gray-800">👥 Kesetaraan Gender</h4>
+          <p class="text-gray-700 text-sm mt-1">Perempuan &amp; laki-laki memiliki hak yang sama dalam pendidikan, pekerjaan, dan partisipasi politik.</p>
+         </div>
+         <div class="bg-gray-50 p-4 rounded-xl">
+          <h4 class="font-semibold text-gray-800">♿ Inklusi Disabilitas</h4>
+          <p class="text-gray-700 text-sm mt-1">Penyandang disabilitas berhak mendapat akses yang sama dalam semua aspek kehidupan.</p>
+         </div>
+         <div class="bg-gray-50 p-4 rounded-xl">
+          <h4 class="font-semibold text-gray-800">👷 Pengangguran Pemuda</h4>
+          <p class="text-gray-700 text-sm mt-1">Pentingnya menciptakan lapangan kerja dan pendidikan vokasi untuk generasi muda.</p>
+         </div>
+         <div class="bg-gray-50 p-4 rounded-xl">
+          <h4 class="font-semibold text-gray-800">🚶 Migrasi &amp; Pengungsi</h4>
+          <p class="text-gray-700 text-sm mt-1">Memahami hak-hak pengungsi dan pentingnya solidaritas kemanusiaan.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </article><!-- TOPIC 5: Hukum -->
+     <article id="topic-5" class="topic-card rounded-2xl p-6 mb-6 card-hover text-gray-800" style="border-color: #f59e0b;"><button onclick="toggleAccordion('acc-5')" class="w-full flex items-center justify-between">
+       <div class="flex items-center gap-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-amber-400 to-amber-600 rounded-xl flex items-center justify-center text-2xl shadow-lg">
+         📜
+        </div>
+        <div class="text-left"><span class="text-xs font-semibold text-amber-600 uppercase tracking-wide">Bab 5</span>
+         <h2 class="text-xl font-bold text-gray-800">Hukum, Tata Urutan Perundang-undangan &amp; Perilaku Taat Hukum</h2>
+        </div>
+       </div>
+       <svg id="icon-acc-5" class="w-6 h-6 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+       </svg></button>
+      <div id="acc-5" class="accordion-content">
+       <div class="space-y-4">
+        <div class="key-point p-4 rounded-xl">
+         <h4 class="font-bold text-gray-800 mb-2">🔑 Pengertian Hukum</h4>
+         <p class="text-gray-700">Seperangkat aturan yang mengatur tingkah laku manusia dalam masyarakat, dibuat oleh lembaga berwenang, bersifat memaksa, dan memiliki sanksi bagi pelanggarnya.</p>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800">📊 Tata Urutan Peraturan Perundang-undangan (UU No. 12 Tahun 2011)</h3>
+        <div class="bg-gradient-to-b from-amber-50 to-white p-4 rounded-xl border border-amber-200">
+         <div class="space-y-2">
+          <div class="flex items-center gap-3 p-3 bg-amber-100 rounded-lg"><span class="w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold text-sm">1</span> <span class="font-semibold text-gray-800">UUD Negara RI 1945</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg ml-4"><span class="w-8 h-8 bg-amber-400 text-white rounded-full flex items-center justify-center font-bold text-sm">2</span> <span class="font-semibold text-gray-800">TAP MPR</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-amber-50 rounded-lg ml-8"><span class="w-8 h-8 bg-amber-300 text-gray-800 rounded-full flex items-center justify-center font-bold text-sm">3</span> <span class="font-semibold text-gray-800">UU / Perpu</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg ml-12"><span class="w-8 h-8 bg-gray-400 text-white rounded-full flex items-center justify-center font-bold text-sm">4</span> <span class="font-semibold text-gray-700">Peraturan Pemerintah (PP)</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg ml-16"><span class="w-8 h-8 bg-gray-300 text-gray-800 rounded-full flex items-center justify-center font-bold text-sm">5</span> <span class="font-semibold text-gray-700">Peraturan Presiden (Perpres)</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg ml-20"><span class="w-8 h-8 bg-gray-200 text-gray-800 rounded-full flex items-center justify-center font-bold text-sm">6</span> <span class="font-semibold text-gray-700">Perda Provinsi</span>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg ml-24"><span class="w-8 h-8 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-sm border">7</span> <span class="font-semibold text-gray-700">Perda Kabupaten/Kota</span>
+          </div>
+         </div>
+        </div>
+        <div class="example-box p-4 rounded-xl">
+         <h4 class="font-bold text-blue-800 mb-2">💡 Asas Hierarki Hukum</h4>
+         <p class="text-gray-700">Peraturan yang lebih rendah <strong>tidak boleh bertentangan</strong> dengan peraturan yang lebih tinggi (Lex Superior Derogat Legi Inferiori).</p>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-4">✅ Contoh Perilaku Taat Hukum:</h3>
+        <div class="grid md:grid-cols-2 gap-3">
+         <div class="bg-green-50 p-3 rounded-lg text-gray-700 text-sm">
+          ✓ Mematuhi rambu lalu lintas
+         </div>
+         <div class="bg-green-50 p-3 rounded-lg text-gray-700 text-sm">
+          ✓ Membayar pajak tepat waktu
+         </div>
+         <div class="bg-green-50 p-3 rounded-lg text-gray-700 text-sm">
+          ��� Tidak melakukan korupsi
+         </div>
+         <div class="bg-green-50 p-3 rounded-lg text-gray-700 text-sm">
+          ✓ Menghormati hak orang lain
+         </div>
+        </div>
+       </div>
+      </div>
+     </article><!-- TOPIC 6: Bhinneka Tunggal Ika -->
+     <article id="topic-6" class="topic-card rounded-2xl p-6 mb-6 card-hover text-gray-800" style="border-color: #ec4899;"><button onclick="toggleAccordion('acc-6')" class="w-full flex items-center justify-between">
+       <div class="flex items-center gap-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-pink-400 to-pink-600 rounded-xl flex items-center justify-center text-2xl shadow-lg">
+         🤝
+        </div>
+        <div class="text-left"><span class="text-xs font-semibold text-pink-600 uppercase tracking-wide">Bab 6</span>
+         <h2 class="text-xl font-bold text-gray-800">Bhinneka Tunggal Ika, Harmoni &amp; Gotong Royong</h2>
+        </div>
+       </div>
+       <svg id="icon-acc-6" class="w-6 h-6 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+       </svg></button>
+      <div id="acc-6" class="accordion-content">
+       <div class="space-y-4">
+        <div class="key-point p-4 rounded-xl">
+         <h4 class="font-bold text-gray-800 mb-2">🔑 Asal Usul Bhinneka Tunggal Ika</h4>
+         <p class="text-gray-700">Berasal dari kitab <strong>Sutasoma</strong> karya <strong>Mpu Tantular</strong> pada masa Kerajaan Majapahit (abad ke-14). Artinya: <em>"Berbeda-beda tetapi tetap satu."</em></p>
+        </div>
+        <div class="bg-pink-50 p-4 rounded-xl">
+         <h4 class="font-bold text-pink-700 mb-3">🎯 Makna Sebagai Modal Sosial</h4>
+         <ul class="text-gray-700 space-y-2">
+          <li>• <strong>Toleransi:</strong> Menghargai perbedaan agama, suku, budaya</li>
+          <li>• <strong>Kepercayaan:</strong> Membangun trust antar kelompok masyarakat</li>
+          <li>• <strong>Jaringan:</strong> Memperkuat hubungan sosial</li>
+          <li>• <strong>Solidaritas:</strong> Saling membantu dalam keberagaman</li>
+         </ul>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-4">🏠 Gotong Royong sebagai Sistem Ekonomi Pancasila</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+         <div class="bg-gray-50 p-4 rounded-xl">
+          <h4 class="font-semibold text-gray-800 mb-2">Ciri-ciri:</h4>
+          <ul class="text-gray-700 space-y-1 text-sm">
+           <li>✓ Kebersamaan &amp; kekeluargaan</li>
+           <li>✓ Berorientasi kesejahteraan bersama</li>
+           <li>✓ Inklusif (melibatkan semua)</li>
+           <li>✓ Berkeadilan sosial</li>
+          </ul>
+         </div>
+         <div class="bg-gray-50 p-4 rounded-xl">
+          <h4 class="font-semibold text-gray-800 mb-2">Contoh Praktik:</h4>
+          <ul class="text-gray-700 space-y-1 text-sm">
+           <li>• Koperasi</li>
+           <li>• Arisan</li>
+           <li>• Bank desa</li>
+           <li>• UMKM bersama</li>
+          </ul>
+         </div>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-4">🌈 Membangun Harmoni dalam Keberagaman:</h3>
+        <div class="space-y-2">
+         <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg"><span class="text-xl">1️⃣</span> <span class="text-gray-700">Menghargai perbedaan sebagai kekayaan bangsa</span>
+         </div>
+         <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg"><span class="text-xl">2️⃣</span> <span class="text-gray-700">Menghindari stereotip dan prasangka</span>
+         </div>
+         <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg"><span class="text-xl">3️⃣</span> <span class="text-gray-700">Aktif dalam kegiatan lintas budaya</span>
+         </div>
+         <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg"><span class="text-xl">4️⃣</span> <span class="text-gray-700">Menggunakan bahasa yang tidak diskriminatif</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </article><!-- TOPIC 7: Pertahanan & Keamanan -->
+     <article id="topic-7" class="topic-card rounded-2xl p-6 mb-6 card-hover text-gray-800" style="border-color: #059669;"><button onclick="toggleAccordion('acc-7')" class="w-full flex items-center justify-between">
+       <div class="flex items-center gap-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-xl flex items-center justify-center text-2xl shadow-lg">
+         🛡️
+        </div>
+        <div class="text-left"><span class="text-xs font-semibold text-emerald-600 uppercase tracking-wide">Bab 7</span>
+         <h2 class="text-xl font-bold text-gray-800">Pertahanan Keamanan &amp; Peran Indonesia di Dunia</h2>
+        </div>
+       </div>
+       <svg id="icon-acc-7" class="w-6 h-6 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+       </svg></button>
+      <div id="acc-7" class="accordion-content">
+       <div class="space-y-4">
+        <div class="key-point p-4 rounded-xl">
+         <h4 class="font-bold text-gray-800 mb-2">🔑 Sistem Pertahanan Indonesia</h4>
+         <p class="text-gray-700"><strong>Sistem Pertahanan Rakyat Semesta (Sishankamrata)</strong> - melibatkan seluruh komponen bangsa dalam menjaga kedaulatan negara.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+         <div class="bg-emerald-50 p-4 rounded-xl">
+          <h4 class="font-bold text-emerald-700 mb-2">🎖️ Komponen Utama</h4>
+          <p class="text-gray-700 text-sm">TNI (Tentara Nasional Indonesia) - pertahanan militer negara</p>
+         </div>
+         <div class="bg-emerald-50 p-4 rounded-xl">
+          <h4 class="font-bold text-emerald-700 mb-2">�� Komponen Cadangan</h4>
+          <p class="text-gray-700 text-sm">Polri &amp; komponen pertahanan sipil</p>
+         </div>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-4">📋 Dasar Hukum Pertahanan &amp; Keamanan Negara</h3>
+        <div class="space-y-3">
+         <div class="bg-amber-50 p-4 rounded-xl border-l-4 border-amber-500">
+          <h4 class="font-bold text-amber-700 mb-2">Pasal 27 ayat (3) UUD 1945</h4>
+          <p class="text-gray-700 text-sm italic">"Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara."</p>
+         </div>
+         <div class="bg-amber-50 p-4 rounded-xl border-l-4 border-amber-500">
+          <h4 class="font-bold text-amber-700 mb-2">Pasal 30 UUD 1945</h4>
+          <div class="text-gray-700 text-sm space-y-2">
+           <p><strong>Ayat (1):</strong> <em>"Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara."</em></p>
+           <p><strong>Ayat (2):</strong> <em>"Usaha pertahanan dan keamanan negara dilaksanakan melalui sistem pertahanan dan keamanan rakyat semesta oleh Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia, sebagai kekuatan utama, dan rakyat, sebagai kekuatan pendukung."</em></p>
+           <p><strong>Ayat (3):</strong> <em>"Tentara Nasional Indonesia terdiri atas Angkatan Darat, Angkatan Laut, dan Angkatan Udara sebagai alat negara bertugas mempertahankan, melindungi, dan memelihara keutuhan dan kedaulatan negara."</em></p>
+           <p><strong>Ayat (4):</strong> <em>"Kepolisian Negara Republik Indonesia sebagai alat negara yang menjaga keamanan dan ketertiban masyarakat bertugas melindungi, mengayomi, melayani masyarakat, serta menegakkan hukum."</em></p>
+           <p><strong>Ayat (5):</strong> <em>"Susunan dan kedudukan Tentara Nasional Indonesia, Kepolisian Negara Republik Indonesia, hubungan kewenangan Tentara Nasional Indonesia dan Kepolisian Negara Republik Indonesia di dalam menjalankan tugasnya, syarat-syarat keikutsertaan warga negara dalam usaha pertahanan dan keamanan negara, serta hal-hal yang terkait dengan pertahanan dan keamanan diatur dengan undang-undang."</em></p>
+          </div>
+         </div>
+         <div class="bg-emerald-50 p-4 rounded-xl">
+          <h4 class="font-bold text-emerald-700 mb-2">🛡️ Bentuk-bentuk Bela Negara</h4>
+          <div class="grid md:grid-cols-2 gap-2 text-sm text-gray-700">
+           <div class="flex items-start gap-2"><span>1️⃣</span> <span>Menjadi prajurit TNI</span>
+           </div>
+           <div class="flex items-start gap-2"><span>2️⃣</span> <span>Mengikuti pendidikan bela negara</span>
+           </div>
+           <div class="flex items-start gap-2"><span>3️⃣</span> <span>Mengikuti pengabdian sebagai PNS</span>
+           </div>
+           <div class="flex items-start gap-2"><span>4️⃣</span> <span>Taat membayar pajak</span>
+           </div>
+           <div class="flex items-start gap-2"><span>5️⃣</span> <span>Menjaga persatuan &amp; kesatuan</span>
+           </div>
+           <div class="flex items-start gap-2"><span>6️⃣</span> <span>Mencintai produk dalam negeri</span>
+           </div>
+          </div>
+         </div>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-6">🌏 Peran Indonesia dalam Hubungan Internasional</h3>
+        <div class="space-y-3">
+         <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-blue-500">
+          <h4 class="font-semibold text-blue-700">Politik Bebas Aktif</h4>
+          <p class="text-gray-700 text-sm mt-1"><strong>Bebas:</strong> Tidak memihak blok manapun | <strong>Aktif:</strong> Berperan aktif mewujudkan perdamaian dunia</p>
+         </div>
+         <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-green-500">
+          <h4 class="font-semibold text-green-700">Kontribusi Nyata Indonesia</h4>
+          <ul class="text-gray-700 text-sm mt-2 space-y-1">
+           <li>• Penggagas Konferensi Asia-Afrika (1955)</li>
+           <li>• Pendiri ASEAN (1967)</li>
+           <li>• Anggota tidak tetap DK PBB</li>
+           <li>• Pengirim pasukan perdamaian PBB</li>
+          </ul>
+         </div>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-4">🏗️ Nilai Pancasila dalam Pembangunan Nasional</h3>
+        <div class="grid gap-2">
+         <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"><span class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">⭐</span> <span class="text-gray-700 text-sm"><strong>Sila 1:</strong> Pembangunan berlandaskan nilai religius</span>
+         </div>
+         <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"><span class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">⭐</span> <span class="text-gray-700 text-sm"><strong>Sila 2:</strong> Pembangunan yang memanusiakan manusia</span>
+         </div>
+         <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"><span class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">⭐</span> <span class="text-gray-700 text-sm"><strong>Sila 3:</strong> Pembangunan untuk persatuan bangsa</span>
+         </div>
+         <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"><span class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">⭐</span> <span class="text-gray-700 text-sm"><strong>Sila 4:</strong> Pembangunan melibatkan partisipasi rakyat</span>
+         </div>
+         <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg"><span class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">⭐</span> <span class="text-gray-700 text-sm"><strong>Sila 5:</strong> Pembangunan berkeadilan sosial</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </article><!-- TOPIC 8: Hak & Kewajiban -->
+     <article id="topic-8" class="topic-card rounded-2xl p-6 mb-6 card-hover text-gray-800" style="border-color: #6366f1;"><button onclick="toggleAccordion('acc-8')" class="w-full flex items-center justify-between">
+       <div class="flex items-center gap-4">
+        <div class="w-14 h-14 bg-gradient-to-br from-indigo-400 to-indigo-600 rounded-xl flex items-center justify-center text-2xl shadow-lg">
+         🗳️
+        </div>
+        <div class="text-left"><span class="text-xs font-semibold text-indigo-600 uppercase tracking-wide">Bab 8</span>
+         <h2 class="text-xl font-bold text-gray-800">Hak &amp; Kewajiban Warga Negara Indonesia</h2>
+        </div>
+       </div>
+       <svg id="icon-acc-8" class="w-6 h-6 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+       </svg></button>
+      <div id="acc-8" class="accordion-content">
+       <div class="space-y-4">
+        <div class="grid md:grid-cols-2 gap-4">
+         <div class="bg-indigo-50 p-4 rounded-xl">
+          <h4 class="font-bold text-indigo-700 mb-3">✅ Hak Warga Negara</h4>
+          <ul class="text-gray-700 space-y-2 text-sm">
+           <li>• Hak atas pekerjaan &amp; penghidupan layak</li>
+           <li>• Hak atas pendidikan</li>
+           <li>• Hak mengeluarkan pendapat</li>
+           <li>• Hak memeluk agama</li>
+           <li>• Hak ikut serta dalam pemerintahan</li>
+           <li>• Hak mendapat perlindungan hukum</li>
+          </ul>
+         </div>
+         <div class="bg-indigo-50 p-4 rounded-xl">
+          <h4 class="font-bold text-indigo-700 mb-3">📋 Kewajiban Warga Negara</h4>
+          <ul class="text-gray-700 space-y-2 text-sm">
+           <li>• Menjunjung hukum &amp; pemerintahan</li>
+           <li>• Ikut serta dalam bela negara</li>
+           <li>• Menghormati HAM orang lain</li>
+           <li>• Membayar pajak</li>
+           <li>• Mengikuti pendidikan dasar</li>
+           <li>• Menjaga persatuan bangsa</li>
+          </ul>
+         </div>
+        </div>
+        <div class="key-point p-4 rounded-xl">
+         <h4 class="font-bold text-gray-800 mb-2">🔑 Keseimbangan Hak &amp; Kewajiban</h4>
+         <p class="text-gray-700">Hak dan kewajiban harus berjalan seimbang. Kita tidak bisa menuntut hak tanpa memenuhi kewajiban terlebih dahulu.</p>
+        </div>
+        <h3 class="font-bold text-lg text-gray-800 mt-4">👨‍🎓 Peran Sebagai Warga Negara Indonesia:</h3>
+        <div class="grid md:grid-cols-3 gap-3">
+         <div class="bg-gray-50 p-4 rounded-xl text-center">
+          <div class="text-3xl mb-2">
+           🏫
+          </div>
+          <h4 class="font-semibold text-gray-800 mb-2">Di Sekolah</h4>
+          <ul class="text-gray-600 text-xs space-y-1 text-left">
+           <li>• Mengikuti upacara bendera</li>
+           <li>• Mematuhi tata tertib</li>
+           <li>• Belajar dengan giat</li>
+          </ul>
+         </div>
+         <div class="bg-gray-50 p-4 rounded-xl text-center">
+          <div class="text-3xl mb-2">
+           ��️
+          </div>
+          <h4 class="font-semibold text-gray-800 mb-2">Di Masyarakat</h4>
+          <ul class="text-gray-600 text-xs space-y-1 text-left">
+           <li>• Ikut gotong royong</li>
+           <li>• Menghormati tetangga</li>
+           <li>• Menjaga kebersihan</li>
+          </ul>
+         </div>
+         <div class="bg-gray-50 p-4 rounded-xl text-center">
+          <div class="text-3xl mb-2">
+           🇮🇩
+          </div>
+          <h4 class="font-semibold text-gray-800 mb-2">Sebagai WNI</h4>
+          <ul class="text-gray-600 text-xs space-y-1 text-left">
+           <li>• Cinta tanah air</li>
+           <li>• Menggunakan hak pilih</li>
+           <li>• Membela negara</li>
+          </ul>
+         </div>
+        </div>
+        <div class="example-box p-4 rounded-xl mt-4">
+         <h4 class="font-bold text-blue-800 mb-2">💡 Perspektif Identitas Kewarganegaraan</h4>
+         <p class="text-gray-700 text-sm">Identitas kewarganegaraan Indonesia tidak hanya soal dokumen (KTP, paspor), tapi juga tentang:<br>
+           • Rasa memiliki terhadap bangsa<br>
+           • Partisipasi aktif dalam kehidupan bernegara<br>
+           • Menghargai keberagaman (etnis, agama, budaya)<br>
+           • Solidaritas terhadap kelompok minoritas dan rentan</p>
+        </div>
+       </div>
+      </div>
+     </article>
+    </section><!-- KUIS SECTION -->
+    <section id="section-kuis" class="max-w-4xl mx-auto hidden">
+     <header class="text-center py-8 fade-in">
+      <h2 class="text-3xl font-bold mb-4">✍️ Kuis Interaktif</h2>
+      <p class="text-gray-300">Uji pemahamanmu tentang materi Pendidikan Pancasila!</p>
+     </header><!-- Category Selection -->
+     <div id="category-selection" class="grid md:grid-cols-2 gap-6 mb-8"><button onclick="startQuiz('pancasila')" class="bg-gradient-to-br from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 rounded-2xl p-8 text-left transition-all transform hover:scale-105 hover:shadow-2xl">
+       <div class="text-4xl mb-4">
+        🏛️
+       </div><h3 class="text-2xl font-bold mb-2 text-gray-900">Pancasila</h3><p class="text-gray-800 mb-4">Sejarah dan kedudukan Pancasila sebagai dasar negara</p>
+       <div class="flex items-center text-gray-900 font-semibold"><span class="bg-yellow-700 text-white px-3 py-1 rounded-full text-sm">20 Soal</span>
+       </div></button> <button onclick="startQuiz('uud')" class="bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 rounded-2xl p-8 text-left transition-all transform hover:scale-105 hover:shadow-2xl">
+       <div class="text-4xl mb-4">
+        📜
+       </div><h3 class="text-2xl font-bold mb-2 text-white">UUD 1945</h3><p class="text-blue-100 mb-4">Hierarki hukum dan sistem pemerintahan Indonesia</p>
+       <div class="flex items-center text-white font-semibold"><span class="bg-blue-700 text-white px-3 py-1 rounded-full text-sm">20 Soal</span>
+       </div></button> <button onclick="startQuiz('keberagaman')" class="bg-gradient-to-br from-pink-500 to-pink-600 hover:from-pink-600 hover:to-pink-700 rounded-2xl p-8 text-left transition-all transform hover:scale-105 hover:shadow-2xl">
+       <div class="text-4xl mb-4">
+        🤝
+       </div><h3 class="text-2xl font-bold mb-2 text-white">Keberagaman</h3><p class="text-pink-100 mb-4">Bhinneka Tunggal Ika dan toleransi dalam masyarakat</p>
+       <div class="flex items-center text-white font-semibold"><span class="bg-pink-700 text-white px-3 py-1 rounded-full text-sm">20 Soal</span>
+       </div></button> <button onclick="startQuiz('belanegara')" class="bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 rounded-2xl p-8 text-left transition-all transform hover:scale-105 hover:shadow-2xl">
+       <div class="text-4xl mb-4">
+        🛡️
+       </div><h3 class="text-2xl font-bold mb-2 text-white">Bela Negara</h3><p class="text-emerald-100 mb-4">Pertahanan negara dan peran Indonesia di dunia</p>
+       <div class="flex items-center text-white font-semibold"><span class="bg-emerald-700 text-white px-3 py-1 rounded-full text-sm">20 Soal</span>
+       </div></button>
+     </div>
+     <div id="quiz-container" class="bg-gray-800/50 rounded-2xl p-6 hidden"><!-- Quiz content will be rendered here -->
+     </div>
+     <div id="quiz-result" class="hidden mt-6 text-center"><!-- Quiz result will be rendered here -->
+     </div>
+    </section><!-- GLOSARIUM SECTION -->
+    <section id="section-glosarium" class="max-w-4xl mx-auto hidden">
+     <header class="text-center py-8 fade-in">
+      <h2 class="text-3xl font-bold mb-4">📖 Glosarium</h2>
+      <p class="text-gray-300">Istilah-istilah penting dalam Pendidikan Pancasila</p>
+     </header>
+     <div class="bg-gray-800/50 rounded-2xl p-6"><input type="text" id="glossary-search" placeholder="🔍 Cari istilah..." class="w-full p-4 rounded-xl bg-gray-700 text-white placeholder-gray-400 mb-6 focus:outline-none focus:ring-2 focus:ring-yellow-500" oninput="filterGlossary(this.value)">
+      <div id="glossary-list" class="space-y-3"><!-- Glossary items will be rendered here -->
+      </div>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="text-center py-6 text-gray-500 text-sm border-t border-gray-800">
+    <p>📚 Rangkuman Pendidikan Pancasila SMA</p>
+    <p class="mt-1">Dibuat untuk membantu pembelajaran siswa Indonesia 🇮🇩</p>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      main_title: 'Rangkuman Pendidikan Pancasila',
+      subtitle: 'Materi Kelas X',
+      background_color: '#0d1b2a',
+      surface_color: '#ffffff',
+      text_color: '#1f2937',
+      primary_action: '#c9a227',
+      secondary_action: '#3b82f6'
+    };
+
+    // Quiz data by category
+    const quizCategories = {
+      pancasila: [
+        {
+          question: "Siapa yang pertama kali menyampaikan gagasan Pancasila secara utuh dalam sidang BPUPKI?",
+          options: ["Mohammad Yamin", "Soepomo", "Ir. Soekarno", "Mohammad Hatta"],
+          correct: 2,
+          explanation: "Ir. Soekarno menyampaikan gagasan Pancasila pada tanggal 1 Juni 1945, sehingga tanggal tersebut diperingati sebagai Hari Lahir Pancasila."
+        },
+        {
+          question: "Kapan Pancasila pertama kali disampaikan oleh Soekarno?",
+          options: ["29 Mei 1945", "1 Juni 1945", "17 Agustus 1945", "18 Agustus 1945"],
+          correct: 1,
+          explanation: "Pancasila disampaikan Soekarno pada 1 Juni 1945, hari yang kemudian diperingati sebagai Hari Lahir Pancasila."
+        },
+        {
+          question: "Apa yang dimaksud dengan Pancasila sebagai dasar negara?",
+          options: ["Pancasila sebagai nama negara", "Pancasila sebagai landasan penyelenggaraan negara", "Pancasila sebagai bendera negara", "Pancasila sebagai lagu kebangsaan"],
+          correct: 1,
+          explanation: "Pancasila sebagai dasar negara berarti menjadi landasan atau fondasi dalam penyelenggaraan negara Indonesia."
+        },
+        {
+          question: "Siapa tokoh yang mengusulkan konsep Negara Integralistik?",
+          options: ["Mohammad Yamin", "Soepomo", "Ir. Soekarno", "Mohammad Hatta"],
+          correct: 1,
+          explanation: "Soepomo mengusulkan konsep Negara Integralistik pada 31 Mei 1945 dalam sidang BPUPKI."
+        },
+        {
+          question: "Apa isi Sila pertama Pancasila?",
+          options: ["Kemanusiaan yang adil dan beradab", "Persatuan Indonesia", "Ketuhanan Yang Maha Esa", "Keadilan sosial bagi seluruh rakyat Indonesia"],
+          correct: 2,
+          explanation: "Sila pertama Pancasila adalah Ketuhanan Yang Maha Esa."
+        },
+        {
+          question: "Panitia yang merumuskan Piagam Jakarta terdiri dari berapa orang?",
+          options: ["7 orang", "9 orang", "12 orang", "21 orang"],
+          correct: 1,
+          explanation: "Panitia yang merumuskan Piagam Jakarta disebut Panitia Sembilan karena beranggotakan 9 orang."
+        },
+        {
+          question: "Kapan Piagam Jakarta dirumuskan?",
+          options: ["1 Juni 1945", "22 Juni 1945", "17 Agustus 1945", "18 Agustus 1945"],
+          correct: 1,
+          explanation: "Piagam Jakarta dirumuskan pada 22 Juni 1945 oleh Panitia Sembilan."
+        },
+        {
+          question: "Apa yang dimaksud dengan Pancasila sebagai ideologi terbuka?",
+          options: ["Pancasila bisa diganti kapan saja", "Penerapannya bisa disesuaikan dengan perkembangan zaman", "Pancasila tidak memiliki nilai tetap", "Pancasila hanya untuk kalangan tertentu"],
+          correct: 1,
+          explanation: "Ideologi terbuka berarti nilai dasarnya tetap, namun penerapannya dapat disesuaikan dengan perkembangan zaman."
+        },
+        {
+          question: "Sidang BPUPKI pertama membahas tentang...",
+          options: ["Bentuk pemerintahan", "Dasar negara Indonesia", "Wilayah Indonesia", "Konstitusi negara"],
+          correct: 1,
+          explanation: "Sidang BPUPKI pertama (29 Mei - 1 Juni 1945) membahas dasar negara Indonesia merdeka."
+        },
+        {
+          question: "Siapa ketua PPKI?",
+          options: ["Mohammad Yamin", "Soepomo", "Ir. Soekarno", "Mohammad Hatta"],
+          correct: 2,
+          explanation: "Ir. Soekarno menjabat sebagai ketua PPKI dengan wakil ketua Drs. Mohammad Hatta."
+        },
+        {
+          question: "Kapan UUD 1945 disahkan oleh PPKI?",
+          options: ["17 Agustus 1945", "18 Agustus 1945", "19 Agustus 1945", "22 Agustus 1945"],
+          correct: 1,
+          explanation: "UUD 1945 disahkan pada sidang PPKI pertama tanggal 18 Agustus 1945."
+        },
+        {
+          question: "Apa makna sila Kemanusiaan yang adil dan beradab?",
+          options: ["Mementingkan kepentingan pribadi", "Mengakui persamaan derajat, hak, dan kewajiban manusia", "Mengutamakan kelompok tertentu", "Membedakan manusia berdasarkan suku"],
+          correct: 1,
+          explanation: "Sila kedua mengandung makna pengakuan terhadap persamaan derajat, hak, dan kewajiban asasi setiap manusia."
+        },
+        {
+          question: "Pancasila sebagai pandangan hidup bangsa artinya...",
+          options: ["Pancasila sebagai agama", "Pancasila sebagai pedoman tingkah laku bangsa", "Pancasila sebagai partai politik", "Pancasila sebagai undang-undang"],
+          correct: 1,
+          explanation: "Pancasila sebagai pandangan hidup berarti menjadi pedoman dalam bersikap dan bertingkah laku dalam kehidupan sehari-hari."
+        },
+        {
+          question: "Apa yang dimaksud dengan nilai dasar Pancasila?",
+          options: ["Nilai yang mudah berubah", "Nilai abstrak dan universal yang tidak berubah", "Nilai yang hanya untuk Indonesia", "Nilai yang diterapkan pemerintah"],
+          correct: 1,
+          explanation: "Nilai dasar adalah nilai abstrak, universal, dan tidak berubah yang terkandung dalam kelima sila Pancasila."
+        },
+        {
+          question: "Sila keempat Pancasila mengandung nilai...",
+          options: ["Religius", "Nasionalisme", "Demokrasi", "Gotong royong"],
+          correct: 2,
+          explanation: "Sila keempat 'Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan' mengandung nilai demokrasi."
+        },
+        {
+          question: "Kapan BPUPKI dibentuk?",
+          options: ["1 Maret 1945", "29 Mei 1945", "1 Juni 1945", "7 Agustus 1945"],
+          correct: 0,
+          explanation: "BPUPKI dibentuk pada 1 Maret 1945 oleh pemerintah Jepang untuk mempersiapkan kemerdekaan Indonesia."
+        },
+        {
+          question: "Apa hubungan antara Pancasila dan UUD 1945?",
+          options: ["Tidak ada hubungan", "Pancasila tercantum dalam Pembukaan UUD 1945", "UUD 1945 lebih tinggi dari Pancasila", "Pancasila dibuat setelah UUD 1945"],
+          correct: 1,
+          explanation: "Pancasila tercantum dalam Pembukaan UUD 1945 alinea keempat dan menjadi sumber dari segala sumber hukum."
+        },
+        {
+          question: "Apa makna sila Persatuan Indonesia?",
+          options: ["Memisahkan diri dari NKRI", "Mengutamakan suku tertentu", "Menjaga keutuhan NKRI di atas kepentingan pribadi dan golongan", "Hanya untuk orang Jawa"],
+          correct: 2,
+          explanation: "Sila ketiga menekankan pentingnya persatuan dan kesatuan bangsa di atas kepentingan pribadi dan golongan."
+        },
+        {
+          question: "Sidang PPKI ketiga membahas tentang...",
+          options: ["Pengesahan UUD 1945", "Pemilihan presiden", "Pembentukan partai dan BKR", "Pembagian provinsi"],
+          correct: 2,
+          explanation: "Sidang PPKI ketiga (22 Agustus 1945) membahas pembentukan Partai Nasional Indonesia dan Badan Keamanan Rakyat (BKR)."
+        },
+        {
+          question: "Apa yang dimaksud dengan Pancasila sebagai sumber dari segala sumber hukum?",
+          options: ["Pancasila adalah undang-undang", "Semua peraturan hukum harus bersumber dan tidak bertentangan dengan Pancasila", "Pancasila dibuat oleh DPR", "Pancasila bisa dilanggar"],
+          correct: 1,
+          explanation: "Pancasila sebagai sumber dari segala sumber hukum berarti semua peraturan perundang-undangan harus bersumber dan tidak boleh bertentangan dengan nilai-nilai Pancasila."
+        }
+      ],
+      uud: [
+        {
+          question: "Peraturan perundang-undangan yang tertinggi di Indonesia adalah...",
+          options: ["TAP MPR", "Undang-Undang", "UUD NRI 1945", "Peraturan Pemerintah"],
+          correct: 2,
+          explanation: "Berdasarkan UU No. 12 Tahun 2011, UUD NRI 1945 menempati posisi tertinggi dalam hierarki peraturan perundang-undangan."
+        },
+        {
+          question: "Berapa kali UUD 1945 telah diamandemen?",
+          options: ["2 kali", "3 kali", "4 kali", "5 kali"],
+          correct: 2,
+          explanation: "UUD 1945 telah diamandemen sebanyak 4 kali, yaitu tahun 1999, 2000, 2001, dan 2002."
+        },
+        {
+          question: "Pembukaan UUD 1945 terdiri dari berapa alinea?",
+          options: ["2 alinea", "3 alinea", "4 alinea", "5 alinea"],
+          correct: 2,
+          explanation: "Pembukaan UUD 1945 terdiri dari 4 alinea yang memuat cita-cita dan tujuan negara."
+        },
+        {
+          question: "Pancasila tercantum dalam UUD 1945 pada...",
+          options: ["Pasal 1", "Pasal 2", "Pembukaan alinea 4", "Pasal 33"],
+          correct: 2,
+          explanation: "Pancasila tercantum dalam Pembukaan UUD 1945 alinea keempat."
+        },
+        {
+          question: "Lembaga negara yang berwenang mengubah dan menetapkan UUD adalah...",
+          options: ["DPR", "MPR", "Presiden", "MA"],
+          correct: 1,
+          explanation: "Berdasarkan Pasal 3 ayat (1) UUD 1945, MPR berwenang mengubah dan menetapkan Undang-Undang Dasar."
+        },
+        {
+          question: "Sistem pemerintahan Indonesia menurut UUD 1945 adalah...",
+          options: ["Parlementer", "Presidensial", "Monarki", "Federal"],
+          correct: 1,
+          explanation: "Indonesia menganut sistem pemerintahan presidensial di mana presiden adalah kepala negara sekaligus kepala pemerintahan."
+        },
+        {
+          question: "Pasal dalam UUD 1945 yang mengatur tentang hak asasi manusia adalah...",
+          options: ["Pasal 1-10", "Pasal 18-25", "Pasal 28A-28J", "Pasal 33-34"],
+          correct: 2,
+          explanation: "Hak Asasi Manusia diatur dalam Pasal 28A sampai 28J UUD 1945, ditambahkan melalui amandemen kedua tahun 2000."
+        },
+        {
+          question: "Kedaulatan negara Indonesia berada di tangan...",
+          options: ["Presiden", "DPR", "Rakyat", "MPR"],
+          correct: 2,
+          explanation: "Pasal 1 ayat (2) UUD 1945 menyatakan 'Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar'."
+        },
+        {
+          question: "Masa jabatan Presiden dan Wakil Presiden adalah...",
+          options: ["3 tahun", "4 tahun", "5 tahun", "6 tahun"],
+          correct: 2,
+          explanation: "Berdasarkan Pasal 7 UUD 1945, Presiden dan Wakil Presiden memegang jabatan selama lima tahun."
+        },
+        {
+          question: "Presiden dapat menjabat maksimal...",
+          options: ["1 periode", "2 periode berturut-turut", "3 periode", "Seumur hidup"],
+          correct: 1,
+          explanation: "Pasal 7 UUD 1945 membatasi masa jabatan presiden maksimal 2 periode berturut-turut."
+        },
+        {
+          question: "Lembaga yang berwenang membentuk undang-undang adalah...",
+          options: ["Presiden", "DPR", "DPR bersama Presiden", "MPR"],
+          correct: 2,
+          explanation: "Berdasarkan Pasal 20 ayat (2) UUD 1945, DPR memegang kekuasaan membentuk undang-undang bersama dengan Presiden."
+        },
+        {
+          question: "Yang dimaksud dengan TAP MPR adalah...",
+          options: ["Tata Aturan Perundangan MPR", "Ketetapan Majelis Permusyawaratan Rakyat", "Tata Administrasi Pemerintahan MPR", "Ketetapan Mahkamah Pidana Rakyat"],
+          correct: 1,
+          explanation: "TAP MPR adalah singkatan dari Ketetapan Majelis Permusyawaratan Rakyat, berada di bawah UUD 1945 dalam hierarki peraturan."
+        },
+        {
+          question: "Peraturan Pemerintah Pengganti Undang-Undang (Perpu) ditetapkan oleh...",
+          options: ["DPR", "MPR", "Presiden", "Mahkamah Agung"],
+          correct: 2,
+          explanation: "Perpu ditetapkan oleh Presiden dalam hal ihwal kegentingan yang memaksa, sesuai Pasal 22 ayat (1) UUD 1945."
+        },
+        {
+          question: "Lembaga yang berwenang melakukan judicial review terhadap undang-undang adalah...",
+          options: ["Mahkamah Agung", "Mahkamah Konstitusi", "DPR", "Presiden"],
+          correct: 1,
+          explanation: "Mahkamah Konstitusi berwenang menguji undang-undang terhadap UUD 1945 (judicial review)."
+        },
+        {
+          question: "Bentuk negara Indonesia menurut UUD 1945 adalah...",
+          options: ["Federal", "Kesatuan", "Serikat", "Konfederasi"],
+          correct: 1,
+          explanation: "Pasal 1 ayat (1) UUD 1945 menyatakan 'Negara Indonesia ialah Negara Kesatuan yang berbentuk Republik'."
+        },
+        {
+          question: "Asas hukum yang menyatakan peraturan lebih tinggi mengalahkan peraturan lebih rendah adalah...",
+          options: ["Lex specialis derogat legi generali", "Lex superior derogat legi inferiori", "Lex posterior derogat legi priori", "Lex temporis"],
+          correct: 1,
+          explanation: "Asas lex superior derogat legi inferiori berarti peraturan yang lebih tinggi kedudukannya akan mengalahkan peraturan yang lebih rendah."
+        },
+        {
+          question: "Peraturan Daerah (Perda) dibuat oleh...",
+          options: ["Presiden", "Gubernur", "DPRD bersama Kepala Daerah", "DPR"],
+          correct: 2,
+          explanation: "Perda dibentuk oleh DPRD dengan persetujuan bersama kepala daerah (gubernur/bupati/walikota)."
+        },
+        {
+          question: "Dalam hierarki peraturan perundang-undangan, yang lebih tinggi adalah...",
+          options: ["Peraturan Presiden", "Peraturan Pemerintah", "Peraturan Menteri", "Peraturan Daerah"],
+          correct: 1,
+          explanation: "Urutan dari tinggi ke rendah: PP, Perpres, Perda Provinsi, Perda Kab/Kota. Peraturan Menteri tidak termasuk dalam hierarki UU No. 12/2011."
+        },
+        {
+          question: "Pembukaan UUD 1945 bersifat...",
+          options: ["Dapat diubah", "Tidak dapat diubah", "Dapat diubah dengan syarat", "Sudah pernah diubah"],
+          correct: 1,
+          explanation: "Pembukaan UUD 1945 tidak dapat diubah karena merupakan pokok kaidah negara yang fundamental."
+        },
+        {
+          question: "Pasal 33 UUD 1945 mengatur tentang...",
+          options: ["Hak Asasi Manusia", "Sistem Perekonomian", "Sistem Pemerintahan", "Pertahanan Negara"],
+          correct: 1,
+          explanation: "Pasal 33 UUD 1945 mengatur tentang perekonomian nasional dan kesejahteraan sosial dengan asas kekeluargaan."
+        }
+      ],
+      keberagaman: [
+        {
+          question: "Apa makna dari semboyan 'Bhinneka Tunggal Ika'?",
+          options: ["Satu untuk semua", "Berbeda-beda tetapi tetap satu", "Bersatu kita teguh", "Persatuan dalam perbedaan"],
+          correct: 1,
+          explanation: "Bhinneka Tunggal Ika berasal dari kitab Sutasoma karya Mpu Tantular, artinya 'berbeda-beda tetapi tetap satu'."
+        },
+        {
+          question: "Semboyan Bhinneka Tunggal Ika berasal dari kitab...",
+          options: ["Sutasoma", "Negarakertagama", "Arjunawiwaha", "Ramayana"],
+          correct: 0,
+          explanation: "Bhinneka Tunggal Ika berasal dari kitab Sutasoma yang ditulis oleh Mpu Tantular pada masa Kerajaan Majapahit."
+        },
+        {
+          question: "Siapa penulis kitab Sutasoma?",
+          options: ["Mpu Sedah", "Mpu Kanwa", "Mpu Tantular", "Mpu Prapanca"],
+          correct: 2,
+          explanation: "Kitab Sutasoma ditulis oleh Mpu Tantular pada abad ke-14 pada masa Kerajaan Majapahit."
+        },
+        {
+          question: "Yang termasuk contoh keberagaman di Indonesia adalah...",
+          options: ["Suku bangsa", "Agama", "Bahasa daerah", "Semua benar"],
+          correct: 3,
+          explanation: "Indonesia memiliki keberagaman dalam banyak aspek: suku bangsa (lebih dari 300 suku), agama (6 agama resmi), bahasa daerah (lebih dari 700), dan budaya."
+        },
+        {
+          question: "Sikap yang harus dikembangkan dalam keberagaman adalah...",
+          options: ["Fanatisme", "Toleransi", "Individualisme", "Ekslusivisme"],
+          correct: 1,
+          explanation: "Toleransi adalah sikap menghargai dan menghormati perbedaan, sangat penting dalam masyarakat yang beragam."
+        },
+        {
+          question: "Gotong royong dalam sistem ekonomi Pancasila bercirikan...",
+          options: ["Individualisme", "Liberalisme", "Kebersamaan dan kekeluargaan", "Kapitalisme"],
+          correct: 2,
+          explanation: "Gotong royong sebagai perwujudan ekonomi Pancasila bercirikan kebersamaan, kekeluargaan, inklusif, dan berkeadilan sosial."
+        },
+        {
+          question: "Yang bukan termasuk modal sosial dalam keberagaman adalah...",
+          options: ["Toleransi", "Kepercayaan", "Jaringan sosial", "Diskriminasi"],
+          correct: 3,
+          explanation: "Modal sosial meliputi toleransi, kepercayaan, jaringan sosial, dan solidaritas. Diskriminasi justru merusak modal sosial."
+        },
+        {
+          question: "Berapa jumlah agama yang diakui secara resmi di Indonesia?",
+          options: ["4 agama", "5 agama", "6 agama", "7 agama"],
+          correct: 2,
+          explanation: "Indonesia mengakui 6 agama secara resmi: Islam, Kristen Protestan, Katolik, Hindu, Buddha, dan Konghucu."
+        },
+        {
+          question: "Apa yang dimaksud dengan pluralisme?",
+          options: ["Menolak perbedaan", "Mengakui dan menghargai keberagaman", "Menyamakan semua perbedaan", "Mengutamakan satu kelompok"],
+          correct: 1,
+          explanation: "Pluralisme adalah paham yang mengakui, menerima, dan menghargai keberagaman dalam masyarakat."
+        },
+        {
+          question: "Contoh sikap toleransi di sekolah adalah...",
+          options: ["Hanya berteman dengan satu suku", "Menghormati teman yang berbeda agama", "Mengejek bahasa daerah teman", "Memaksakan pendapat sendiri"],
+          correct: 1,
+          explanation: "Toleransi di sekolah ditunjukkan dengan menghormati perbedaan agama, suku, budaya, dan pendapat teman."
+        },
+        {
+          question: "Yang dimaksud dengan stereotip adalah...",
+          options: ["Menghargai perbedaan", "Prasangka negatif terhadap kelompok tertentu", "Kerja sama antar kelompok", "Persatuan dalam keberagaman"],
+          correct: 1,
+          explanation: "Stereotip adalah prasangka atau penilaian negatif yang digeneralisasi terhadap kelompok tertentu tanpa dasar yang kuat."
+        },
+        {
+          question: "Koperasi merupakan contoh penerapan nilai...",
+          options: ["Individualisme", "Gotong royong", "Liberalisme", "Kapitalisme"],
+          correct: 1,
+          explanation: "Koperasi adalah bentuk usaha yang mencerminkan nilai gotong royong dan kekeluargaan dalam ekonomi Pancasila."
+        },
+        {
+          question: "Manfaat keberagaman bagi bangsa Indonesia adalah...",
+          options: ["Memperkaya budaya bangsa", "Menjadi daya tarik wisata", "Memperkuat persatuan", "Semua benar"],
+          correct: 3,
+          explanation: "Keberagaman memberikan banyak manfaat: memperkaya budaya, menjadi aset pariwisata, sumber kreativitas, dan bila dikelola baik akan memperkuat persatuan."
+        },
+        {
+          question: "Ancaman terbesar terhadap keberagaman Indonesia adalah...",
+          options: ["Toleransi", "Intoleransi dan radikalisme", "Gotong royong", "Musyawarah"],
+          correct: 1,
+          explanation: "Intoleransi, radikalisme, dan ekstremisme merupakan ancaman serius terhadap keberagaman dan persatuan Indonesia."
+        },
+        {
+          question: "Contoh praktik gotong royong di masyarakat adalah...",
+          options: ["Kerja bakti membersihkan lingkungan", "Arisan", "Membangun rumah bersama", "Semua benar"],
+          correct: 3,
+          explanation: "Gotong royong di masyarakat Indonesia terwujud dalam kerja bakti, arisan, pembangunan rumah bersama, dan berbagai bentuk kerja sama lainnya."
+        },
+        {
+          question: "Hari Kebangkitan Nasional diperingati setiap tanggal...",
+          options: ["17 Agustus", "20 Mei", "1 Juni", "10 November"],
+          correct: 1,
+          explanation: "Hari Kebangkitan Nasional diperingati setiap 20 Mei, menandai berdirinya Budi Utomo pada tahun 1908."
+        },
+        {
+          question: "Bahasa pemersatu bangsa Indonesia adalah...",
+          options: ["Bahasa Jawa", "Bahasa Indonesia", "Bahasa Sunda", "Bahasa Melayu"],
+          correct: 1,
+          explanation: "Bahasa Indonesia sebagai bahasa nasional berfungsi sebagai alat pemersatu bangsa yang beragam."
+        },
+        {
+          question: "Apa yang dimaksud dengan inklusi sosial?",
+          options: ["Mengucilkan kelompok tertentu", "Melibatkan semua pihak tanpa diskriminasi", "Hanya untuk kelompok mayoritas", "Membatasi hak kelompok minoritas"],
+          correct: 1,
+          explanation: "Inklusi sosial adalah pendekatan yang melibatkan dan mengakomodasi semua pihak tanpa diskriminasi, termasuk kelompok rentan dan minoritas."
+        },
+        {
+          question: "Dialog antaragama bertujuan untuk...",
+          options: ["Mengubah keyakinan orang lain", "Membangun saling pengertian dan toleransi", "Menyamakan semua agama", "Mendebat perbedaan"],
+          correct: 1,
+          explanation: "Dialog antaragama bertujuan membangun saling pengertian, toleransi, dan harmoni, bukan untuk mengubah atau menyamakan keyakinan."
+        },
+        {
+          question: "Peran pemuda dalam menjaga keberagaman adalah...",
+          options: ["Menyebarkan kebencian", "Menjadi agen toleransi dan perdamaian", "Memecah belah masyarakat", "Tidak peduli perbedaan"],
+          correct: 1,
+          explanation: "Pemuda memiliki peran penting sebagai agen perubahan untuk menyebarkan nilai-nilai toleransi, perdamaian, dan menolak intoleransi."
+        }
+      ],
+      belanegara: [
+        {
+          question: "Sistem pertahanan Indonesia yang melibatkan seluruh komponen bangsa disebut...",
+          options: ["Sistem Militer Terpusat", "Sishankamrata", "Pertahanan Sipil", "Hankam Rakyat"],
+          correct: 1,
+          explanation: "Sishankamrata (Sistem Pertahanan dan Keamanan Rakyat Semesta) adalah sistem pertahanan yang melibatkan seluruh komponen bangsa."
+        },
+        {
+          question: "Politik luar negeri Indonesia yang bebas aktif memiliki arti...",
+          options: ["Bebas dari penjajahan dan aktif membangun", "Tidak memihak blok manapun dan aktif mewujudkan perdamaian", "Bebas berdagang dan aktif berpolitik", "Netral dalam semua konflik"],
+          correct: 1,
+          explanation: "Bebas berarti tidak memihak blok manapun, Aktif berarti berperan aktif dalam mewujudkan perdamaian dunia."
+        },
+        {
+          question: "Komponen utama pertahanan negara Indonesia adalah...",
+          options: ["Polri", "TNI", "Hansip", "Satpam"],
+          correct: 1,
+          explanation: "TNI (Tentara Nasional Indonesia) adalah komponen utama pertahanan negara sesuai UUD 1945 Pasal 30."
+        },
+        {
+          question: "TNI terdiri dari...",
+          options: ["AD dan AL", "AD, AL, dan AU", "AD, AL, AU, dan Polri", "Hanya Angkatan Darat"],
+          correct: 1,
+          explanation: "TNI terdiri dari tiga angkatan: Angkatan Darat (AD), Angkatan Laut (AL), dan Angkatan Udara (AU)."
+        },
+        {
+          question: "Tugas utama TNI adalah...",
+          options: ["Menjaga keamanan dalam negeri", "Mempertahankan kedaulatan negara", "Menangkap penjahat", "Mengatur lalu lintas"],
+          correct: 1,
+          explanation: "Berdasarkan Pasal 30 ayat (3) UUD 1945, TNI bertugas mempertahankan, melindungi, dan memelihara keutuhan dan kedaulatan negara."
+        },
+        {
+          question: "Tugas utama Polri adalah...",
+          options: ["Mempertahankan negara dari serangan luar", "Menjaga keamanan dan ketertiban masyarakat", "Mengadili penjahat", "Membuat undang-undang"],
+          correct: 1,
+          explanation: "Pasal 30 ayat (4) UUD 1945 menyatakan Polri bertugas melindungi, mengayomi, melayani masyarakat, dan menegakkan hukum."
+        },
+        {
+          question: "Konferensi Asia-Afrika yang digagas Indonesia berlangsung pada tahun...",
+          options: ["1945", "1950", "1955", "1967"],
+          correct: 2,
+          explanation: "Konferensi Asia-Afrika berlangsung di Bandung pada tahun 1955, menjadi tonggak sejarah gerakan non-blok."
+        },
+        {
+          question: "ASEAN didirikan pada tahun...",
+          options: ["1945", "1955", "1967", "1975"],
+          correct: 2,
+          explanation: "ASEAN (Association of Southeast Asian Nations) didirikan pada 8 Agustus 1967 di Bangkok, Thailand."
+        },
+        {
+          question: "Negara pendiri ASEAN berjumlah...",
+          options: ["3 negara", "5 negara", "7 negara", "10 negara"],
+          correct: 1,
+          explanation: "ASEAN didirikan oleh 5 negara: Indonesia, Malaysia, Filipina, Singapura, dan Thailand."
+        },
+        {
+          question: "Bentuk bela negara bagi pelajar adalah...",
+          options: ["Menjadi tentara", "Belajar dengan sungguh-sungguh", "Membayar pajak", "Mengikuti pemilu"],
+          correct: 1,
+          explanation: "Pelajar dapat melakukan bela negara dengan cara belajar dengan sungguh-sungguh, mencintai produk dalam negeri, dan menjaga persatuan."
+        },
+        {
+          question: "Dasar hukum bela negara terdapat dalam UUD 1945 pasal...",
+          options: ["Pasal 27 ayat (3)", "Pasal 28", "Pasal 29", "Pasal 31"],
+          correct: 0,
+          explanation: "Pasal 27 ayat (3) UUD 1945 menyatakan 'Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara'."
+        },
+        {
+          question: "Indonesia pernah menjadi anggota tidak tetap Dewan Keamanan PBB sebanyak...",
+          options: ["1 kali", "2 kali", "3 kali", "4 kali"],
+          correct: 3,
+          explanation: "Indonesia telah menjadi anggota tidak tetap DK PBB sebanyak 4 kali: 1973-1974, 1995-1996, 2007-2008, dan 2019-2020."
+        },
+        {
+          question: "Pasukan perdamaian PBB yang dikirim Indonesia disebut...",
+          options: ["Kontingen Garuda", "Pasukan Perdamaian", "TNI Internasional", "Pasukan Biru"],
+          correct: 0,
+          explanation: "Indonesia mengirimkan Kontingen Garuda sebagai pasukan perdamaian PBB ke berbagai negara yang berkonflik."
+        },
+        {
+          question: "Prinsip politik luar negeri bebas aktif tercantum dalam...",
+          options: ["Pancasila", "Pembukaan UUD 1945", "Tap MPR", "UU Pertahanan"],
+          correct: 1,
+          explanation: "Prinsip politik luar negeri bebas aktif tercermin dalam Pembukaan UUD 1945 alinea pertama dan keempat."
+        },
+        {
+          question: "Yang bukan termasuk bentuk ancaman terhadap negara adalah...",
+          options: ["Terorisme", "Narkoba", "Separatisme", "Gotong royong"],
+          correct: 3,
+          explanation: "Ancaman terhadap negara meliputi terorisme, narkoba, separatisme, cyber crime, dll. Gotong royong justru memperkuat persatuan."
+        },
+        {
+          question: "Peran Indonesia dalam PBB adalah...",
+          options: ["Negara pendiri PBB", "Pengirim pasukan perdamaian", "Ketua tetap Dewan Keamanan", "Tidak pernah ikut PBB"],
+          correct: 1,
+          explanation: "Indonesia aktif sebagai pengirim pasukan perdamaian PBB dan pernah beberapa kali menjadi anggota tidak tetap DK PBB."
+        },
+        {
+          question: "Tujuan utama pertahanan negara adalah...",
+          options: ["Menyerang negara lain", "Menjaga kedaulatan dan keutuhan NKRI", "Memperluas wilayah", "Menakuti negara tetangga"],
+          correct: 1,
+          explanation: "Pertahanan negara bertujuan menjaga kedaulatan, keutuhan wilayah, dan keselamatan bangsa dari segala ancaman."
+        },
+        {
+          question: "Landasan idiil pertahanan Indonesia adalah...",
+          options: ["UUD 1945", "Pancasila", "Tap MPR", "UU Pertahanan"],
+          correct: 1,
+          explanation: "Pancasila sebagai landasan idiil memberikan nilai-nilai dasar dalam sistem pertahanan Indonesia."
+        },
+        {
+          question: "Contoh peran aktif Indonesia di ASEAN adalah...",
+          options: ["Menolak kerja sama", "Memimpin berbagai forum dan kerja sama regional", "Keluar dari ASEAN", "Menyerang negara anggota"],
+          correct: 1,
+          explanation: "Indonesia berperan aktif di ASEAN melalui berbagai forum, kerja sama ekonomi, politik, sosial-budaya, dan keamanan regional."
+        },
+        {
+          question: "Wujud cinta tanah air bagi pelajar adalah...",
+          options: ["Tawuran antar sekolah", "Menggunakan produk dalam negeri", "Merusak fasilitas umum", "Tidak mengikuti upacara"],
+          correct: 1,
+          explanation: "Cinta tanah air dapat ditunjukkan dengan menggunakan produk dalam negeri, melestarikan budaya, dan ikut serta dalam kegiatan positif."
+        }
+      ]
+    };
+    
+    let currentCategory = '';
+    let allQuizData = [];
+
+    // Glossary data
+    const glossaryData = [
+      { term: "Pancasila", definition: "Dasar negara Indonesia yang terdiri dari lima sila, dirumuskan dalam sidang BPUPKI dan disahkan pada 18 Agustus 1945." },
+      { term: "BPUPKI", definition: "Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia, dibentuk 1 Maret 1945 untuk mempersiapkan kemerdekaan." },
+      { term: "Bhinneka Tunggal Ika", definition: "Semboyan negara Indonesia yang berarti 'berbeda-beda tetapi tetap satu', berasal dari kitab Sutasoma." },
+      { term: "Ideologi", definition: "Sistem nilai dan gagasan yang menjadi dasar pemikiran dan arah tindakan suatu bangsa." },
+      { term: "Konstitusi", definition: "Hukum dasar tertinggi suatu negara yang mengatur penyelenggaraan negara." },
+      { term: "Demokrasi", definition: "Sistem pemerintahan dari rakyat, oleh rakyat, dan untuk rakyat." },
+      { term: "HAM", definition: "Hak Asasi Manusia - hak dasar yang melekat pada setiap manusia sejak lahir." },
+      { term: "Sishankamrata", definition: "Sistem Pertahanan dan Keamanan Rakyat Semesta - sistem pertahanan Indonesia yang melibatkan seluruh komponen bangsa." },
+      { term: "Politik Bebas Aktif", definition: "Politik luar negeri Indonesia yang tidak memihak blok manapun dan aktif mewujudkan perdamaian dunia." },
+      { term: "Gotong Royong", definition: "Kerja sama dan tolong-menolong dalam masyarakat Indonesia, nilai dasar yang menjadi karakteristik bangsa." },
+      { term: "Toleransi", definition: "Sikap menghargai dan menghormati perbedaan pendapat, kepercayaan, atau kebiasaan orang lain." },
+      { term: "Integralistik", definition: "Konsep negara yang bersatu dengan rakyatnya, mengatasi semua golongan (gagasan Soepomo)." },
+      { term: "Hierarki Hukum", definition: "Tata urutan peraturan perundang-undangan dari yang tertinggi sampai terendah." },
+      { term: "TAP MPR", definition: "Ketetapan Majelis Permusyawaratan Rakyat, peraturan yang berada di bawah UUD 1945." },
+      { term: "Separatisme", definition: "Paham atau gerakan untuk memisahkan diri dari suatu negara dan membentuk negara sendiri." },
+      { term: "ASEAN", definition: "Association of Southeast Asian Nations - organisasi regional Asia Tenggara yang didirikan tahun 1967." },
+      { term: "Modal Sosial", definition: "Sumber daya yang dimiliki masyarakat berupa nilai, norma, dan kepercayaan yang memfasilitasi kerja sama." },
+      { term: "Inklusi", definition: "Pendekatan yang melibatkan dan mengakomodasi semua pihak tanpa diskriminasi." },
+      { term: "Warga Global", definition: "Seseorang yang memahami keterkaitan dunia dan berpartisipasi dalam isu-isu global." },
+      { term: "Keadilan Sosial", definition: "Kondisi di mana setiap orang mendapat hak dan kesempatan yang sama dalam kehidupan bermasyarakat." }
+    ];
+
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = [];
+    let activeSection = 'materi';
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const mainTitle = document.getElementById('main-title');
+          const subtitle = document.getElementById('subtitle');
+          
+          if (mainTitle) mainTitle.textContent = config.main_title || defaultConfig.main_title;
+          if (subtitle) subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+          
+          // Apply colors
+          document.documentElement.style.setProperty('--bg-color', config.background_color || defaultConfig.background_color);
+          document.documentElement.style.setProperty('--surface-color', config.surface_color || defaultConfig.surface_color);
+          document.documentElement.style.setProperty('--text-color', config.text_color || defaultConfig.text_color);
+          document.documentElement.style.setProperty('--primary-action', config.primary_action || defaultConfig.primary_action);
+          document.documentElement.style.setProperty('--secondary-action', config.secondary_action || defaultConfig.secondary_action);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => window.elementSdk.setConfig({ background_color: value })
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => window.elementSdk.setConfig({ surface_color: value })
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => config.primary_action || defaultConfig.primary_action,
+              set: (value) => window.elementSdk.setConfig({ primary_action: value })
+            },
+            {
+              get: () => config.secondary_action || defaultConfig.secondary_action,
+              set: (value) => window.elementSdk.setConfig({ secondary_action: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['main_title', config.main_title || defaultConfig.main_title],
+          ['subtitle', config.subtitle || defaultConfig.subtitle]
+        ])
+      });
+    }
+
+    // Accordion toggle
+    function toggleAccordion(id) {
+      const content = document.getElementById(id);
+      const icon = document.getElementById('icon-' + id);
+      
+      content.classList.toggle('open');
+      icon.style.transform = content.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+      
+      updateProgress();
+    }
+
+    // Scroll to topic
+    function scrollToTopic(id) {
+      const element = document.getElementById(id);
+      const accordionId = 'acc-' + id.split('-')[1];
+      const content = document.getElementById(accordionId);
+      
+      if (!content.classList.contains('open')) {
+        toggleAccordion(accordionId);
+      }
+      
+      setTimeout(() => {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+
+    // Update progress bar
+    function updateProgress() {
+      const accordions = document.querySelectorAll('.accordion-content');
+      const openCount = Array.from(accordions).filter(a => a.classList.contains('open')).length;
+      const progress = (openCount / accordions.length) * 100;
+      document.getElementById('progress-bar').style.width = progress + '%';
+    }
+
+    // Section navigation
+    function setActiveSection(section) {
+      activeSection = section;
+      
+      // Hide all sections
+      document.getElementById('section-materi').classList.add('hidden');
+      document.getElementById('section-kuis').classList.add('hidden');
+      document.getElementById('section-glosarium').classList.add('hidden');
+      
+      // Show selected section
+      document.getElementById('section-' + section).classList.remove('hidden');
+      
+      // Update nav pills
+      document.querySelectorAll('.nav-pill').forEach(pill => pill.classList.remove('active'));
+      document.getElementById('nav-' + section).classList.add('active');
+      
+      // Initialize quiz or glossary if needed
+      if (section === 'kuis') {
+        // Show category selection when entering quiz section
+        document.getElementById('category-selection').classList.remove('hidden');
+        document.getElementById('quiz-container').classList.add('hidden');
+        document.getElementById('quiz-result').classList.add('hidden');
+      } else if (section === 'glosarium') {
+        renderGlossary();
+      }
+      
+      // Scroll to top
+      document.getElementById('app').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Start quiz with selected category
+    function startQuiz(category) {
+      currentCategory = category;
+      allQuizData = [...quizCategories[category]];
+      currentQuizIndex = 0;
+      quizScore = 0;
+      quizAnswered = [];
+      
+      document.getElementById('category-selection').classList.add('hidden');
+      document.getElementById('quiz-container').classList.remove('hidden');
+      renderQuiz();
+    }
+
+    // Render quiz
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const resultDiv = document.getElementById('quiz-result');
+      resultDiv.classList.add('hidden');
+      
+      if (currentQuizIndex >= allQuizData.length) {
+        showQuizResult();
+        return;
+      }
+      
+      const quiz = allQuizData[currentQuizIndex];
+      const answered = quizAnswered[currentQuizIndex];
+      
+      const categoryIcons = {
+        pancasila: '🏛️',
+        uud: '📜',
+        keberagaman: '🤝',
+        belanegara: '🛡️'
+      };
+      
+      const categoryNames = {
+        pancasila: 'Pancasila',
+        uud: 'UUD 1945',
+        keberagaman: 'Keberagaman',
+        belanegara: 'Bela Negara'
+      };
+      
+      container.classList.remove('hidden');
+      container.innerHTML = `
+        <div class="mb-6 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">${categoryIcons[currentCategory]}</span>
+            <span class="text-sm font-semibold text-yellow-400">${categoryNames[currentCategory]}</span>
+          </div>
+          <span class="text-sm text-gray-400">Soal ${currentQuizIndex + 1} dari ${allQuizData.length}</span>
+        </div>
+        ${currentQuizIndex > 0 ? `
+          <button onclick="previousQuestion()" class="mb-4 flex items-center gap-2 text-yellow-400 hover:text-yellow-300 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+            <span class="text-sm font-semibold">Kembali ke Soal Sebelumnya</span>
+          </button>
+        ` : ''}
+        <div class="mb-4 flex items-center justify-between">
+          <span class="text-sm text-yellow-400 font-semibold">Skor: ${quizScore}/${allQuizData.length}</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2 mb-6">
+          <div class="bg-yellow-500 h-2 rounded-full transition-all" style="width: ${((currentQuizIndex + 1) / allQuizData.length) * 100}%"></div>
+        </div>
+        <h3 class="text-xl font-semibold mb-6 text-white">${quiz.question}</h3>
+        <div class="space-y-3" id="quiz-options">
+          ${quiz.options.map((option, i) => `
+            <div onclick="selectAnswer(${i})" 
+                 class="quiz-option p-4 rounded-xl border-2 border-gray-600 text-white ${answered !== undefined ? (i === quiz.correct ? 'correct' : (i === answered ? 'incorrect' : '')) : ''}"
+                 ${answered !== undefined ? 'style="pointer-events: none;"' : ''}>
+              <span class="font-semibold mr-3">${String.fromCharCode(65 + i)}.</span>
+              ${option}
+            </div>
+          `).join('')}
+        </div>
+        ${answered !== undefined ? `
+          <div class="mt-6 p-4 rounded-xl ${answered === quiz.correct ? 'bg-green-900/50' : 'bg-red-900/50'}">
+            <p class="font-semibold mb-2 text-white">${answered === quiz.correct ? '✅ Benar!' : '❌ Salah!'}</p>
+            <p class="text-sm text-gray-300">${quiz.explanation}</p>
+          </div>
+          <button onclick="nextQuestion()" class="mt-6 w-full py-3 bg-yellow-500 text-gray-900 font-semibold rounded-xl hover:bg-yellow-400 transition-colors">
+            ${currentQuizIndex < allQuizData.length - 1 ? 'Soal Berikutnya →' : 'Lihat Hasil'}
+          </button>
+        ` : ''}
+      `;
+    }
+
+    // Select answer
+    function selectAnswer(index) {
+      if (quizAnswered[currentQuizIndex] !== undefined) return;
+      
+      quizAnswered[currentQuizIndex] = index;
+      if (index === allQuizData[currentQuizIndex].correct) {
+        quizScore++;
+      }
+      
+      renderQuiz();
+    }
+
+    // Show quiz result
+    function showQuizResult() {
+      const container = document.getElementById('quiz-container');
+      
+      const percentage = Math.round((quizScore / allQuizData.length) * 100);
+      let message, emoji;
+      
+      if (percentage >= 80) {
+        message = "Luar biasa! Kamu sangat memahami materi ini!";
+        emoji = "🎉";
+      } else if (percentage >= 60) {
+        message = "Bagus! Terus tingkatkan pemahamanmu!";
+        emoji = "👍";
+      } else {
+        message = "Jangan menyerah! Pelajari lagi materinya ya!";
+        emoji = "💪";
+      }
+      
+      const categoryNames = {
+        pancasila: 'Pancasila',
+        uud: 'UUD 1945',
+        keberagaman: 'Keberagaman',
+        belanegara: 'Bela Negara'
+      };
+      
+      container.innerHTML = `
+        <div class="text-center py-8">
+          <div class="text-6xl mb-4">${emoji}</div>
+          <h3 class="text-2xl font-bold mb-2">Kuis ${categoryNames[currentCategory]} Selesai!</h3>
+          <p class="text-gray-300 mb-6">${message}</p>
+          <div class="inline-block bg-gray-700 rounded-2xl px-8 py-6 mb-6">
+            <div class="text-5xl font-bold text-yellow-400">${quizScore}/${allQuizData.length}</div>
+            <div class="text-gray-400 mt-2">Jawaban Benar</div>
+          </div>
+          <div class="w-full max-w-xs mx-auto bg-gray-700 rounded-full h-4 mb-6">
+            <div class="bg-gradient-to-r from-yellow-400 to-yellow-600 h-4 rounded-full" style="width: ${percentage}%"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <button onclick="resetQuiz()" class="px-8 py-3 bg-yellow-500 text-gray-900 font-semibold rounded-xl hover:bg-yellow-400 transition-colors">
+              🔄 Ulangi Kuis Ini
+            </button>
+            <button onclick="backToCategories()" class="px-8 py-3 bg-gray-700 text-white font-semibold rounded-xl hover:bg-gray-600 transition-colors">
+              📚 Pilih Kategori Lain
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Reset quiz (repeat same category)
+    function resetQuiz() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      quizAnswered = [];
+      renderQuiz();
+    }
+    
+    // Back to category selection
+    function backToCategories() {
+      document.getElementById('quiz-container').classList.add('hidden');
+      document.getElementById('category-selection').classList.remove('hidden');
+      currentQuizIndex = 0;
+      quizScore = 0;
+      quizAnswered = [];
+      currentCategory = '';
+      allQuizData = [];
+    }
+
+    // Next question
+    function nextQuestion() {
+      currentQuizIndex++;
+      renderQuiz();
+    }
+
+    // Previous question
+    function previousQuestion() {
+      if (currentQuizIndex > 0) {
+        currentQuizIndex--;
+        renderQuiz();
+      }
+    }
+
+    // Show quiz result
+    function showQuizResult() {
+      const container = document.getElementById('quiz-container');
+      const resultDiv = document.getElementById('quiz-result');
+      
+      const percentage = Math.round((quizScore / quizData.length) * 100);
+      let message, emoji;
+      
+      if (percentage >= 80) {
+        message = "Luar biasa! Kamu sangat memahami materi Pancasila!";
+        emoji = "���";
+      } else if (percentage >= 60) {
+        message = "Bagus! Terus tingkatkan pemahamanmu!";
+        emoji = "👍";
+      } else {
+        message = "Jangan menyerah! Pelajari lagi materinya ya!";
+        emoji = "💪";
+      }
+      
+      container.innerHTML = `
+        <div class="text-center py-8">
+          <div class="text-6xl mb-4">${emoji}</div>
+          <h3 class="text-2xl font-bold mb-2">Kuis Selesai!</h3>
+          <p class="text-gray-300 mb-6">${message}</p>
+          <div class="inline-block bg-gray-700 rounded-2xl px-8 py-6 mb-6">
+            <div class="text-5xl font-bold text-yellow-400">${quizScore}/${quizData.length}</div>
+            <div class="text-gray-400 mt-2">Jawaban Benar</div>
+          </div>
+          <div class="w-full max-w-xs mx-auto bg-gray-700 rounded-full h-4 mb-6">
+            <div class="bg-gradient-to-r from-yellow-400 to-yellow-600 h-4 rounded-full" style="width: ${percentage}%"></div>
+          </div>
+          <button onclick="resetQuiz()" class="px-8 py-3 bg-yellow-500 text-gray-900 font-semibold rounded-xl hover:bg-yellow-400 transition-colors">
+            🔄 Ulangi Kuis
+          </button>
+        </div>
+      `;
+    }
+
+    // Reset quiz
+    function resetQuiz() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      quizAnswered = [];
+      renderQuiz();
+    }
+
+    // Render glossary
+    function renderGlossary() {
+      const container = document.getElementById('glossary-list');
+      const sortedGlossary = [...glossaryData].sort((a, b) => a.term.localeCompare(b.term));
+      
+      container.innerHTML = sortedGlossary.map(item => `
+        <div class="glossary-item bg-gray-700/50 p-4 rounded-xl" data-term="${item.term.toLowerCase()}">
+          <h4 class="font-bold text-yellow-400 mb-1">${item.term}</h4>
+          <p class="text-gray-300 text-sm">${item.definition}</p>
+        </div>
+      `).join('');
+    }
+
+    // Filter glossary
+    function filterGlossary(query) {
+      const items = document.querySelectorAll('.glossary-item');
+      const searchTerm = query.toLowerCase();
+      
+      items.forEach(item => {
+        const term = item.dataset.term;
+        const text = item.textContent.toLowerCase();
+        
+        if (text.includes(searchTerm)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGlossary();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bdab68be50b832a',t:'MTc2ODM2ODMzMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
